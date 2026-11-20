@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+data/rf_*.json
+data/fetch.log
