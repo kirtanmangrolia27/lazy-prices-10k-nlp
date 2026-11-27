@@ -53,9 +53,9 @@ with pd.ExcelWriter("output/lazy_prices_results.xlsx", engine="openpyxl") as xw:
     yr.to_frame("avg similarity").to_excel(xw, sheet_name="By year")
 
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-ax[0].plot(yr.index, yr.values, "o-", color="#1F3864"); ax[0].set_title("Avg YoY similarity of 10-K risk factors"); ax[0].set_ylabel("cosine similarity")
+ax[0].plot(yr.index, yr.values, "o-", color="#1F3864"); ax[0].set_title("Avg YoY similarity of 10-K risk factors"); ax[0].set_ylabel("cosine similarity"); ax[0].set_xlabel("10-K filing year")
 summ = res["excess_252d"][0]
 ax[1].bar(summ.index.astype(str), summ["mean"] * 100, color=["#C00000", "#7F7F7F", "#548235"])
-ax[1].set_title("Next-12-month return vs SPY by similarity tercile"); ax[1].set_ylabel("%")
+ax[1].set_title("Next-12-month return vs SPY by similarity tercile"); ax[1].set_ylabel("mean excess return (%)"); ax[1].set_xlabel("similarity tercile (ranked within filing year)")
 fig.tight_layout(); fig.savefig("output/lazy_prices.png", dpi=150)
 print("\nWrote output/lazy_prices_results.xlsx and output/lazy_prices.png")
